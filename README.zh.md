@@ -60,9 +60,18 @@ window.__ModuleLoader__.load({ id, factory: (require) => { /* CommonJS factory *
 
 ## 安装、更新与卸载
 
-本仓库目前提供源码和本地构建，并不按已发布 npm 包来编写安装说明。Git 仓库不提交被忽略的 `lib/`，也没有安装时 `prepare` hook，因此把它加入 Profile 前必须先构建源码。
+本仓库同时提交源码和 `lib/` 构建产物，所以可以直接按 Git 依赖安装，安装时不需要本地构建。只有改完源码重新出包时，才需要自己跑构建。
 
-### 本地或 Git 检出安装
+### 从 Git 安装
+
+```powershell
+dsh plugin --profile ssh-demo add github:1321928757/dsh-ssh
+dsh --profile ssh-demo --dump-config
+```
+
+需要固定版本时带上 tag，例如 `github:1321928757/dsh-ssh#v0.2.1`。装完重启 DSH Web 进程，确认 Profile 中出现 `dsh-session-ssh`，界面出现 **SSH** 面板，输入栏出现 **SSH 连接**。
+
+### 本地检出安装（改代码时）
 
 建议使用独立测试 Profile，不要和旧 SSH 插件共用正在使用的 Profile：
 
@@ -79,11 +88,15 @@ dsh --profile ssh-demo --dump-config
 
 然后重启 DSH Web 进程。确认 Profile 中出现 `dsh-session-ssh`，界面出现 **SSH** 面板，输入栏出现 **SSH 连接**。Host 侧改动需要重启；仅修改 Client 时需要重建客户端产物并刷新 Web 页面。
 
-> 不要把未经构建的 `github:1321928757/dsh-ssh` 直接安装当作本仓库支持的快捷路径。如果未来发布了已构建的 npm/tgz 产物，或加入经过验证的 `prepare` 流程，应同时更新本节和发布 tag。
+> 维护者注意：`lib/` 是随仓库提交的产物（`*.map` 与 `*.tsbuildinfo` 除外）。改完 `src/` 必须先 `pnpm run build` 再提交，否则 Git 安装跑的还是旧产物；打 tag 或发布前同样先构建。
 
 ### 更新
 
 ```powershell
+# Git 安装：换 tag 或跟最新提交后重装
+dsh plugin --profile ssh-demo add github:1321928757/dsh-ssh#v0.2.1
+
+# 本地检出：重新构建后 relink
 Set-Location E:\path\to\dsh-ssh
 pnpm install
 pnpm run build

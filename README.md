@@ -60,9 +60,18 @@ It is not a standalone browser ESM application. The profile must load the built 
 
 ## Installation, update, and removal
 
-This repository currently provides source plus a local build; it is not documented as an npm package. The Git repository does not commit the ignored `lib/` directory and has no install-time `prepare` hook, so build the source before adding it to a profile.
+This repository commits both the source and the built `lib/` output, so it can be installed directly as a Git dependency with no local build step. You only need to build when you change the source and cut a new artifact.
 
-### Local or Git checkout
+### Install from Git
+
+```powershell
+dsh plugin --profile ssh-demo add github:1321928757/dsh-ssh
+dsh --profile ssh-demo --dump-config
+```
+
+Pin a release by appending a tag, for example `github:1321928757/dsh-ssh#v0.2.1`. Then restart the DSH Web process and confirm the profile contains `dsh-session-ssh`, the **SSH** panel is present, and the composer shows **SSH 连接**.
+
+### Local checkout (when changing code)
 
 Use a separate test profile rather than the profile that contains the legacy SSH plugin:
 
@@ -79,11 +88,15 @@ dsh --profile ssh-demo --dump-config
 
 Then restart the DSH Web process. Confirm that the profile contains `dsh-session-ssh`, the **SSH** panel is present, and the composer shows **SSH 连接**. Host-process changes require a restart; client-only changes require rebuilding the client artifact and refreshing the Web page.
 
-> A direct `github:1321928757/dsh-ssh` install without first building the checkout is not a supported shortcut for this repository. If a future release publishes a built npm/tgz artifact or adds a verified `prepare` path, update this section together with the release tag.
+> Maintainer note: `lib/` is committed (except `*.map` and `*.tsbuildinfo`). Always run `pnpm run build` before committing source changes, otherwise Git installs keep loading the old artifact; do the same before tagging or publishing.
 
 ### Update
 
 ```powershell
+# Git install: re-add with a newer tag, or re-add to follow the latest commit
+dsh plugin --profile ssh-demo add github:1321928757/dsh-ssh#v0.2.1
+
+# Local checkout: rebuild, then relink
 Set-Location E:\path\to\dsh-ssh
 pnpm install
 pnpm run build

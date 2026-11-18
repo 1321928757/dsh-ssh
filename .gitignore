@@ -1,6 +1,11 @@
 node_modules/
-lib/
+# 构建产物随仓库提交：同事用 github: 安装时不会本地构建，缺 lib/ 会加载失败。
+# 只有 sourcemap、增量缓存与 pnpm 虚拟目录不入库。
+lib/**/*.map
+lib/*.tsbuildinfo
 .dsh-acl-recovery/
 .agents/
 .tmp/
 AGENTS.md
+# OpenSpec 工作区只保留在本地，不入仓库。
+openspec/
