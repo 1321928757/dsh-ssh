@@ -1,8 +1,12 @@
+# pnpm 11 要求显式声明哪些依赖可以执行安装脚本。
+# 这里只放行 ssh2 自带的 install.js：它尝试编译可选的 crypto binding，
+# 失败时只打印一行并 exit 0，不影响安装；其余原生模块保持跳过，
+# 与本仓库测试/构建用到的纯 JS 路径一致（新增依赖时 pnpm 会再次询问）。
 allowBuilds:
-  '@deepseek-ai/dsh-subprocess-local': set this to true or false
-  '@google/genai': set this to true or false
-  cpu-features: set this to true or false
-  koffi: set this to true or false
-  node-pty: set this to true or false
-  protobufjs: set this to true or false
-  ssh2: set this to true or false
+  ssh2: true
+  cpu-features: false
+  koffi: false
+  node-pty: false
+  protobufjs: false
+  '@google/genai': false
+  '@deepseek-ai/dsh-subprocess-local': false

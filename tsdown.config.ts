@@ -64,7 +64,14 @@ export default defineConfig([
           cssModules: { pattern: '[hash]_[local]' },
           minify: true,
         })
-        const classMap = Object.fromEntries(Object.entries(result.exports ?? {}).map(([key, value]) => [key, value.name]))
+        // lightningcss returns its export map in a per-process hash order, so
+        // sort the keys: `lib/client.js` is committed, and an unsorted map makes
+        // every build rewrite the class table even when nothing changed.
+        const classMap = Object.fromEntries(
+          Object.entries(result.exports ?? {})
+            .map(([key, value]) => [key, value.name] as const)
+            .sort(([left], [right]) => left.localeCompare(right)),
+        )
         const tagId = `dsh-session-ssh/${basename(repositoryPath)}`
         return [
           `const css = ${JSON.stringify(result.code.toString())};`,
