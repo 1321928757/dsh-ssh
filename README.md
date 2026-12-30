@@ -4,7 +4,7 @@ Independent SSH operations plugin for [DeepSeek Harness (DSH)](https://github.co
 
 [简体中文](README.zh.md)
 
-> **Compatibility target:** DSH `0.2.0-rc.2` · package `@dsh-session-ssh/ssh` · repository `https://github.com/1321928757/dsh-ssh`
+> **Compatibility target:** DSH `0.4.0-rc.1` (`>=0.4.0-rc.1 <0.5.0`; for DSH `0.2.x` pin `v0.2.1`) · package `@dsh-session-ssh/ssh` · repository `https://github.com/1321928757/dsh-ssh`
 >
 > This is an independent second development based on the Apache-2.0 SSH plugin source originally found at `zhu1090093659/dsh-web/packages/dsh-ssh`. It is not `@linxin666/dsh-ssh`, does not silently replace it, and intentionally uses different package, bundle-row, entry, panel, and repository identities.
 
@@ -45,7 +45,8 @@ Every execution revalidates the live Agent, binding generation, authorization ep
 
 ## Requirements and compatibility
 
-- DSH `0.2.0-rc.2` (the package declares `>=0.2.0-rc.2 <0.3.0`).
+- DSH `0.4.0-rc.1` or newer, below `0.5.0` (the package declares `>=0.4.0-rc.1 <0.5.0`). For DSH `0.2.x`, pin `v0.2.1`.
+  - `v0.2.2` adapts the client Agent-scoped Remote service key to DSH `0.4`'s `remote:sshBinding` convention and registers `SshBindingRemoteService` directly via `ctx.reflect.provide` (avoiding cross-version `cordis` `ctx.root` incompatibility when loaded from a linked checkout).
 - Node.js `>=20` and pnpm `11.7.0` for this repository.
 - A DSH Web/profile-bundle installation with the official Host WebServer, Agent, tools, Session, client slots, and Typert services.
 - A network-reachable SSH server and credentials configured by the user.
@@ -69,7 +70,7 @@ dsh plugin --profile ssh-demo add github:1321928757/dsh-ssh
 dsh --profile ssh-demo --dump-config
 ```
 
-Pin a release by appending a tag, for example `github:1321928757/dsh-ssh#v0.2.1`. Then restart the DSH Web process and confirm the profile contains `dsh-session-ssh`, the **SSH** panel is present, and the composer shows **SSH 连接**.
+Pin a release by appending a tag, for example `github:1321928757/dsh-ssh#v0.2.2` (or `#v0.2.1` on DSH `0.2.x`). Then restart the DSH Web process and confirm the profile contains `dsh-session-ssh`, the **SSH** panel is present, and the composer shows **SSH 连接**.
 
 ### Local checkout (when changing code)
 
@@ -94,7 +95,7 @@ Then restart the DSH Web process. Confirm that the profile contains `dsh-session
 
 ```powershell
 # Git install: re-add with a newer tag, or re-add to follow the latest commit
-dsh plugin --profile ssh-demo add github:1321928757/dsh-ssh#v0.2.1
+dsh plugin --profile ssh-demo add github:1321928757/dsh-ssh#v0.2.2
 
 # Local checkout: rebuild, then relink
 Set-Location E:\path\to\dsh-ssh
@@ -186,7 +187,7 @@ Check the intended profile and run `dsh --profile <name> --dump-config`. Look fo
 <details>
 <summary><b>DSH reports <code>web boot: N entry did not activate</code></b></summary>
 
-A client `apply()` failure can fail the Web boot graph even when the Host half starts. Check the browser console and, on DSH Desktop, `%APPDATA%\\@deepseek-ai\\dsh-desktop\\logs\\crash-*-web-boot.log`. Confirm that the built client file is a classic `window.__ModuleLoader__.load({ id, factory })` artifact, that the profile has all declared peer dependencies, and that the build is from DSH `0.2.0-rc.2` contracts.
+A client `apply()` failure can fail the Web boot graph even when the Host half starts. Check the browser console and, on DSH Desktop, `%APPDATA%\\@deepseek-ai\\dsh-desktop\\logs\\crash-*-web-boot.log`. Confirm that the built client file is a classic `window.__ModuleLoader__.load({ id, factory })` artifact, that the profile has all declared peer dependencies, and that the plugin version matches your DSH host (`v0.2.2+` for DSH `0.4.x`, `v0.2.1` for DSH `0.2.x`).
 
 </details>
 

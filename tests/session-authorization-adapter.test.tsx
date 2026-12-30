@@ -168,13 +168,13 @@ describe('trusted Agent-scoped binding adapter', () => {
       }),
       inject(deps: string[], callback: (scoped: unknown) => unknown) {
         injected.push(deps)
-        if (deps.includes('remote.sshBinding')) return callback({ remote: { sshBinding: remote } })
+        if (deps.includes('remote:sshBinding')) return callback({ remote: { sshBinding: remote } })
         return undefined
       },
     }
 
     const adapter = createSshAuthorizationAdapter(agentCtx as never)
-    expect(injected).toEqual([['remote.sshBinding']])
+    expect(injected).toEqual([['remote:sshBinding']])
     expect(adapter.getSnapshot().binding).toBe('unknown')
 
     await act(async () => { await adapter.refresh() })

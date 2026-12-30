@@ -10,7 +10,6 @@
  * mount `TYPERT_REMOTE` without pulling this Host service into the browser.
  */
 
-import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import type { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import type { HostBindingAdapter } from './binding.ts'
@@ -26,12 +25,31 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-/** Host-side Remote service. The bridge is only installed when HostBindingAdapter exists. */
-export class SshBindingRemoteService extends TypertRemoteService {
+/**
+ * Host-side Remote service. The bridge is only installed when HostBindingAdapter exists.
+ *
+ * Intentionally avoids extending `@deepseek-ai/dsh-typert-protocol`'s runtime
+ * `TypertRemoteService` base class: when loaded from a linked source checkout
+ * whose devDependencies carry an older `@deepseek-ai/dsh-typert-protocol`
+ * (0.2.0-rc.2), that base class calls `ctx.root.reflect.props`, which throws
+ * `cannot get property "root" without inject` under cordis@4.3.0 (DSH 0.4.0-rc.1).
+ * Registering directly via `ctx.reflect.provide()` works across both cordis 4.0 and 4.3.
+ */
+export class SshBindingRemoteService {
   static inject = ['typert']
 
+  readonly ctx: Context
+  readonly name = REMOTE_SERVICE
+  readonly typertRemote: Readonly<{ service: SshBindingRemoteService; serviceKey: string; namespace: string }>
+
   constructor(ctx: Context, private readonly authorization: HostBindingAdapter) {
-    super(ctx, REMOTE_SERVICE, { namespace: REMOTE_NAMESPACE })
+    this.ctx = ctx
+    this.typertRemote = Object.freeze({
+      service: this,
+      serviceKey: REMOTE_SERVICE,
+      namespace: REMOTE_NAMESPACE,
+    })
+    ;(ctx as unknown as { reflect: { provide(name: string, value: unknown): void } }).reflect.provide(REMOTE_SERVICE, this)
   }
 
   /**

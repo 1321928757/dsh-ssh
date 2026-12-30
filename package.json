@@ -1,6 +1,6 @@
 {
   "name": "@dsh-session-ssh/ssh",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Independent DeepSeek Harness SSH plugin with live-Agent-scoped authorization, dynamic SSH tools, host management, terminals, transfers, tunnels, and cluster execution.",
   "type": "module",
   "packageManager": "pnpm@11.7.0",
@@ -14,7 +14,7 @@
     "./package.json": "./package.json"
   },
   "dsh": {
-    "engines": { "dsh": ">=0.2.0-rc.2 <0.3.0" },
+    "engines": { "dsh": ">=0.4.0-rc.1 <0.5.0" },
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
       "inject": [
@@ -43,7 +43,7 @@
     "ws": "8.18.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.0-rc.2 <0.3.0",
+    "@deepseek-ai/dsh": ">=0.4.0-rc.1 <0.5.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },

@@ -4,7 +4,7 @@
 
 [English](README.md)
 
-> **兼容目标：** DSH `0.2.0-rc.2` · 包 `@dsh-session-ssh/ssh` · 仓库 `https://github.com/1321928757/dsh-ssh`
+> **兼容目标：** DSH `0.4.0-rc.1`（`>=0.4.0-rc.1 <0.5.0`；DSH `0.2.x` 请固定使用 `v0.2.1`）· 包 `@dsh-session-ssh/ssh` · 仓库 `https://github.com/1321928757/dsh-ssh`
 >
 > 本项目基于最初位于 `zhu1090093659/dsh-web/packages/dsh-ssh` 的 Apache-2.0 SSH 插件源码独立二次开发。它不是 `@linxin666/dsh-ssh`，不会静默替换旧插件，并使用不同的 package、bundle row、entry、panel 和 repository 身份。
 
@@ -45,7 +45,8 @@
 
 ## 环境要求与兼容性
 
-- DSH `0.2.0-rc.2`（包声明 `>=0.2.0-rc.2 <0.3.0`）。
+- DSH `0.4.0-rc.1` 及以上、低于 `0.5.0`（包声明 `>=0.4.0-rc.1 <0.5.0`）；DSH `0.2.x` 请固定使用 `v0.2.1`。
+  - `v0.2.2` 将客户端 Agent-scoped Remote 服务键名适配为 DSH `0.4` 的 `remote:sshBinding`，并改为通过 `ctx.reflect.provide` 直接注册 `SshBindingRemoteService`，避免 `link:` 源码挂载时命中旧版 `cordis` 的 `ctx.root` 导致激活失败与 `/api/sshBinding/issue` HTTP 404。
 - 本仓库需要 Node.js `>=20` 和 pnpm `11.7.0`。
 - 需要包含官方 Host WebServer、Agent、tools、Session、client slots 和 Typert 服务的 DSH Web/profile bundle 环境。
 - 需要可通过网络访问的 SSH 服务器，以及由用户配置的凭据。
@@ -69,7 +70,7 @@ dsh plugin --profile ssh-demo add github:1321928757/dsh-ssh
 dsh --profile ssh-demo --dump-config
 ```
 
-需要固定版本时带上 tag，例如 `github:1321928757/dsh-ssh#v0.2.1`。装完重启 DSH Web 进程，确认 Profile 中出现 `dsh-session-ssh`，界面出现 **SSH** 面板，输入栏出现 **SSH 连接**。
+需要固定版本时带上 tag，例如 `github:1321928757/dsh-ssh#v0.2.2`（DSH `0.2.x` 请使用 `#v0.2.1`）。装完重启 DSH Web 进程，确认 Profile 中出现 `dsh-session-ssh`，界面出现 **SSH** 面板，输入栏出现 **SSH 连接**。
 
 ### 本地检出安装（改代码时）
 
@@ -94,7 +95,7 @@ dsh --profile ssh-demo --dump-config
 
 ```powershell
 # Git 安装：换 tag 或跟最新提交后重装
-dsh plugin --profile ssh-demo add github:1321928757/dsh-ssh#v0.2.1
+dsh plugin --profile ssh-demo add github:1321928757/dsh-ssh#v0.2.2
 
 # 本地检出：重新构建后 relink
 Set-Location E:\path\to\dsh-ssh
@@ -186,7 +187,7 @@ HostBindingAdapter + 授权 registry
 <details>
 <summary><b>DSH 报告 <code>web boot: N entry did not activate</code></b></summary>
 
-Client `apply()` 失败可能让整个 Web boot graph 失败，即使 Host 侧正常启动。检查浏览器 console；DSH Desktop 的日志通常位于 `%APPDATA%\\@deepseek-ai\\dsh-desktop\\logs\\crash-*-web-boot.log`。确认客户端是 `window.__ModuleLoader__.load({ id, factory })` 经典脚本，Profile 已提供声明的 peer 依赖，并且构建目标是 DSH `0.2.0-rc.2` 契约。
+Client `apply()` 失败可能让整个 Web boot graph 失败，即使 Host 侧正常启动。检查浏览器 console；DSH Desktop 的日志通常位于 `%APPDATA%\\@deepseek-ai\\dsh-desktop\\logs\\crash-*-web-boot.log`。确认客户端是 `window.__ModuleLoader__.load({ id, factory })` 经典脚本，Profile 已提供声明的 peer 依赖，并且插件版本与宿主匹配（DSH `0.4.x` 使用 `v0.2.2+`，DSH `0.2.x` 使用 `v0.2.1`）。
 
 </details>
 

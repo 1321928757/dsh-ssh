@@ -76,7 +76,7 @@ function remoteValue<T>(result: RemoteResult<T>): T {
 }
 
 /** Cordis service key of the mounted Agent-scoped namespace. */
-const SCOPED_SERVICE_KEY = `remote.${REMOTE_NAMESPACE}`
+const SCOPED_SERVICE_KEY = `remote:${REMOTE_NAMESPACE}`
 
 /**
  * How long the scoped namespace may stay unresolved before the adapter reports
